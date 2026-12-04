@@ -5,7 +5,7 @@ TP grupal de Aplicaciones de IA Generativa (MiM UTDT, 2026). Hay dos apps de Str
 - `etapa1/`: Marketing. Arma piezas de texto (Instagram, email, WhatsApp, push, LinkedIn) siguiendo la guía de marca y las guarda en el historial.
 - `etapa2/`: orquestador con cuatro especialistas: Marketing (el de la etapa 1), Políticas de RRHH, People analytics y Supply chain.
 
-El estado del trabajo y las decisiones de diseño están en `STATUS.md`. El borrador del informe está en `informe/`.
+El informe final está en `informe/informe_final.pdf`, y las figuras de los modelos con el script que las genera, en `informe/graficos/`.
 
 ## Qué hace falta
 
@@ -62,7 +62,7 @@ El plan gratis da 8.000 tokens por minuto y 200.000 por día por cuenta, y se va
 
 ## Las piezas que se aprueban
 
-Cada pieza que aprueba Marketing se suma a `datos/etapa1/contenidos_aprobados.csv` de la etapa en la que corriste. Ese archivo es parte de la entrega y ya tiene las piezas de las corridas oficiales. Antes de hacer commit, mirá `git status`: si el CSV cambió solo por tus pruebas y no lo hablamos, descartalo con
+Cada pieza que aprueba Marketing se suma a `datos/etapa1/contenidos_aprobados.csv` de la etapa en la que corriste. Ese archivo arranca con las 8 piezas originales, para que cada corrida empiece como la primera; las piezas de las corridas oficiales están en el `contenidos_aprobados.csv` de la raíz, que es el que va en la entrega. Antes de hacer commit, mirá `git status`: si el CSV cambió solo por tus pruebas y no lo hablamos, descartalo con
 
 ```bash
 git checkout -- etapa1/datos/etapa1/contenidos_aprobados.csv etapa2/datos/etapa1/contenidos_aprobados.csv

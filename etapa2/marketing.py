@@ -319,7 +319,10 @@ def rescatar_generacion(error: Exception, esquema: type[BaseModel]) -> dict | No
 def preguntar_estructurado(agente, mensaje: str, esquema: type[BaseModel], intentos: int = 3) -> tuple[dict, dict]:
     for intento in range(intentos):
         try:
-            resultado = agente.invoke({"messages": [{"role": "user", "content": mensaje}]})
+            # Con temperatura 0, repetir el mismo mensaje repite la misma salida mal generada (por ejemplo, una
+            # tool llamada «buscar_guia<|channel|>commentary»): en los reintentos se agrega una aclaración.
+            texto = mensaje if intento == 0 else mensaje + "\n\n(Reintento: llamá a las tools con su nombre exacto.)"
+            resultado = agente.invoke({"messages": [{"role": "user", "content": texto}]})
             return resultado["structured_response"].model_dump(), resultado
         except Exception as error:
             if not es_falla_de_generacion(error):
